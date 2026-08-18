@@ -22,7 +22,7 @@ export default function SectionHeader({
 
   return (
     <div className={cn("mb-6 md:mb-8", className)}>
-      <h2 className="text-base font-bold text-orange">{title}</h2>
+      <h2 className="text-lg font-medium text-orange md:text-xl">{title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">
         {statement}
       </p>

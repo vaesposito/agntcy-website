@@ -93,7 +93,7 @@ const SteeringCommitteeCards = ({
 
   return (
     <section className={cn(pageFrameClassName, "pb-16 md:pb-24")}>
-      <h2 className="mb-6 text-base font-bold text-orange md:mb-8">
+      <h2 className="mb-6 text-lg font-medium text-orange md:mb-8 md:text-xl">
         TECHNICAL STEERING COMMITTEE
       </h2>
       {memberGrid}

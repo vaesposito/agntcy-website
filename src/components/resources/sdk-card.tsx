@@ -1,64 +1,42 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
-import type { SdkCard, SdkFamily } from "~/data/sdk-data";
-import { interactiveCardClassName } from "lib/card-styles";
-import { cn } from "lib/utils";
+import { ArrowUpRight } from "lucide-react";
+import type { SdkEntry } from "~/data/sdk-data";
+import { SdkLogo } from "~/components/homepage/sdk-logos";
 
-const sdkCardClassName = cn(
-  "relative flex h-full flex-col items-center rounded-xl bg-[#00142B] px-[15px] py-[23px] text-center",
-  interactiveCardClassName
-);
-
-const familyBadgeClassNames: Record<SdkFamily, string> = {
-  Directory:
-    "border border-accent-blue/60 bg-accent-blue/20 text-accent-blue",
-  SLIM: "border border-orange/60 bg-orange/10 text-orange",
-  OASF: "border border-[#FBAF45]/60 bg-[#FBAF45]/10 text-[#FBAF45]",
-  Observability:
-    "border border-emerald-500/60 bg-emerald-500/10 text-emerald-400",
-  Evaluation: "border border-violet-500/60 bg-violet-500/10 text-violet-400",
-  Identity: "border border-sky-400/60 bg-sky-400/10 text-sky-300",
-};
-
-export default function SdkCard({ sdk }: { sdk: SdkCard }) {
-  const Icon = sdk.icon;
-
+export default function SdkCard({ sdk }: { sdk: SdkEntry }) {
   return (
     <Link
       href={sdk.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${sdk.title} — open in a new tab`}
-      className="group relative block h-full rounded-xl pt-1"
+      aria-label={`${sdk.family} ${sdk.label} SDK — open on ${sdk.registry} in a new tab`}
+      className="group flex h-full flex-col rounded-xl border border-white/10 bg-[#00142B] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-blue/60 hover:shadow-[0_0_24px_rgba(24,122,220,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
     >
-      <div className={cn(sdkCardClassName, "h-full min-h-[228px]")}>
-        <ExternalLink
-          className="absolute right-3 top-3 h-3.5 w-3.5 text-white/80 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-          aria-hidden="true"
+      <div className="mb-3 flex items-start justify-between gap-2">
+        <SdkLogo
+          language={sdk.language}
+          className="h-7 w-7 shrink-0 text-white"
         />
-        <Icon className="mb-4 scale-75" />
-
-        <span
-          className={cn(
-            "mb-2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-            familyBadgeClassNames[sdk.family]
-          )}
-        >
+        <span className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-white/45">
           {sdk.family}
         </span>
-
-        <h3 className="mb-2 text-base font-bold text-white md:text-lg">
-          {sdk.title}
-        </h3>
-
-        <p className="mb-4 line-clamp-4 flex-1 text-xs font-normal leading-relaxed text-white/80 md:text-sm">
-          {sdk.description}
-        </p>
-
-        <span className="text-xs font-semibold text-accent-blue group-hover:underline md:text-sm">
-          {sdk.ctaLabel}
-        </span>
       </div>
+
+      <h3 className="text-[15px] font-semibold leading-tight text-white">
+        {sdk.label}
+      </h3>
+
+      <p className="mt-1.5 text-xs leading-relaxed text-white/55">
+        {sdk.description}
+      </p>
+
+      <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-medium text-accent-blue">
+        View on {sdk.registry}
+        <ArrowUpRight
+          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </span>
     </Link>
   );
 }

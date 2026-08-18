@@ -5,6 +5,11 @@ export const discordDirectoryInviteUrl = "https://discord.gg/FbEnSHXD34";
 
 export const discordSlimInviteUrl = "https://discord.gg/hdTDzBQe7D";
 
+export const discordChannels: { label: string; href: string }[] = [
+  { label: "Directory", href: discordDirectoryInviteUrl },
+  { label: "SLIM", href: discordSlimInviteUrl },
+];
+
 export const outlineCtaButtonClassName =
   "group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#187adc] bg-[#00142b] px-4 py-2 text-xs text-[#e8e9ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3b91e6] hover:bg-[#187adc]/10 hover:shadow-[0px_8px_24px_rgba(24,122,220,0.35)] md:px-5 md:py-2.5 md:text-sm";
 

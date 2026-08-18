@@ -1,10 +1,13 @@
-import type { ComponentType } from "react";
-import {
-  DirIcon,
-  IdentityIcon,
-  ObserveIcon,
-  SlimIcon,
-} from "~/components/homepage/feature-icons";
+export type SdkLanguageKey =
+  | "go"
+  | "python"
+  | "js"
+  | "dotnet"
+  | "java"
+  | "kotlin"
+  | "nodejs"
+  | "react"
+  | "grpc";
 
 export type SdkFamily =
   | "Directory"
@@ -14,158 +17,157 @@ export type SdkFamily =
   | "Evaluation"
   | "Identity";
 
-export type SdkCard = {
-  title: string;
-  description: string;
+/** Filter order for the component chips. */
+export const sdkFamilies: SdkFamily[] = [
+  "Directory",
+  "SLIM",
+  "OASF",
+  "Observability",
+  "Evaluation",
+  "Identity",
+];
+
+export type SdkEntry = {
+  /** The AGNTCY component this SDK belongs to — used for filtering. */
   family: SdkFamily;
-  icon: ComponentType<{ className?: string }>;
+  /** Drives which brand logo is shown — the developer's actual tool / workflow. */
+  language: SdkLanguageKey;
+  /** Short label shown under the logo, e.g. "Go", ".NET", "React Native". */
+  label: string;
+  /** One-line summary of what the SDK lets you do. */
+  description: string;
   href: string;
-  ctaLabel: string;
+  /** Where the package lives, e.g. "PyPI", "npm", "pkg.go.dev". */
+  registry: string;
 };
 
-export const sdkCards: SdkCard[] = [
+export const sdks: SdkEntry[] = [
   {
-    title: "Go SDK",
-    description:
-      "Directory client for Go 1.21+. Push OASF records, publish for routing, and search by skill.",
     family: "Directory",
-    icon: DirIcon,
+    language: "go",
+    label: "Go",
+    description: "Push, publish, and search OASF records from Go.",
     href: "https://pkg.go.dev/github.com/agntcy/dir/client",
-    ctaLabel: "View on pkg.go.dev",
+    registry: "pkg.go.dev",
   },
   {
-    title: "Python SDK",
-    description:
-      "Directory client for Python 3.10+. Install with pip and connect to local or remote Directory servers.",
     family: "Directory",
-    icon: DirIcon,
+    language: "python",
+    label: "Python",
+    description: "Connect to local or remote Directory servers with pip.",
     href: "https://pypi.org/project/agntcy-dir/",
-    ctaLabel: "View on PyPI",
+    registry: "PyPI",
   },
   {
-    title: "JavaScript / TypeScript SDK",
-    description:
-      "Directory client for Node.js with JavaScript and TypeScript support via npm.",
     family: "Directory",
-    icon: DirIcon,
+    language: "js",
+    label: "JS / TS",
+    description: "Directory client for Node.js with JavaScript & TypeScript.",
     href: "https://www.npmjs.com/package/agntcy-dir",
-    ctaLabel: "View on npm",
+    registry: "npm",
   },
   {
-    title: "Python bindings",
-    description:
-      "Connect Python applications to the SLIM messaging fabric via the slim-bindings package.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "python",
+    label: "Python",
+    description: "Connect Python apps to the SLIM messaging fabric.",
     href: "https://pypi.org/project/slim-bindings/",
-    ctaLabel: "View on PyPI",
+    registry: "PyPI",
   },
   {
-    title: "Go bindings",
-    description:
-      "Idiomatic Go wrappers for SLIM data plane messaging, routing, and session management.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "go",
+    label: "Go",
+    description: "Idiomatic Go wrappers for SLIM messaging & routing.",
     href: "https://github.com/agntcy/slim-bindings-go",
-    ctaLabel: "View on GitHub",
+    registry: "GitHub",
   },
   {
-    title: ".NET bindings",
-    description:
-      "C# bindings for SLIM via the Agntcy.Slim NuGet package for .NET applications.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "dotnet",
+    label: ".NET",
+    description: "C# bindings for SLIM for .NET applications.",
     href: "https://www.nuget.org/packages/Agntcy.Slim",
-    ctaLabel: "View on NuGet",
+    registry: "NuGet",
   },
   {
-    title: "Java bindings",
-    description:
-      "Java bindings for SLIM, published to Maven Central for JVM-based agent workloads.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "java",
+    label: "Java",
+    description: "SLIM bindings for JVM-based agent workloads.",
     href: "https://github.com/agntcy/slim-bindings/tree/main/java",
-    ctaLabel: "View source",
+    registry: "Maven Central",
   },
   {
-    title: "Kotlin bindings",
-    description:
-      "Kotlin bindings for SLIM, published to Maven Central for Android and JVM apps.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "kotlin",
+    label: "Kotlin",
+    description: "SLIM bindings for Android and JVM apps.",
     href: "https://github.com/agntcy/slim-bindings/tree/main/kotlin",
-    ctaLabel: "View source",
+    registry: "Maven Central",
   },
   {
-    title: "Node.js bindings",
-    description:
-      "Node.js bindings for SLIM via the @agntcy/slim-bindings npm package.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "nodejs",
+    label: "Node.js",
+    description: "Node.js bindings for the SLIM messaging fabric.",
     href: "https://www.npmjs.com/package/@agntcy/slim-bindings",
-    ctaLabel: "View on npm",
+    registry: "npm",
   },
   {
-    title: "React Native bindings",
-    description:
-      "React Native and browser WebAssembly bindings for SLIM mobile and edge clients.",
     family: "SLIM",
-    icon: SlimIcon,
+    language: "react",
+    label: "React Native",
+    description: "React Native & WebAssembly bindings for mobile/edge.",
     href: "https://www.npmjs.com/package/@agntcy/slim-bindings-react-native",
-    ctaLabel: "View on npm",
+    registry: "npm",
   },
   {
-    title: "Go SDK",
-    description:
-      "Validate, translate, and decode OASF records in Go — convert between JSON, protobuf, A2A, and MCP formats.",
     family: "OASF",
-    icon: DirIcon,
+    language: "go",
+    label: "Go",
+    description: "Validate, translate & decode OASF records in Go.",
     href: "https://pkg.go.dev/github.com/agntcy/oasf-sdk/pkg",
-    ctaLabel: "View on pkg.go.dev",
+    registry: "pkg.go.dev",
   },
   {
-    title: "OASF SDK",
-    description:
-      "gRPC translation and validation service with proto bindings for Go, Python, Java, and Node.js.",
     family: "OASF",
-    icon: DirIcon,
+    language: "grpc",
+    label: "gRPC service",
+    description: "Translation & validation service with multi-language protos.",
     href: "https://github.com/agntcy/oasf-sdk",
-    ctaLabel: "View on GitHub",
+    registry: "GitHub",
   },
   {
-    title: "Python SDK",
-    description:
-      "OpenTelemetry-compliant observability SDK for multi-agent systems — instrument agents, SLIM, A2A, and MCP.",
     family: "Observability",
-    icon: ObserveIcon,
+    language: "python",
+    label: "Python",
+    description: "OpenTelemetry observability for multi-agent systems.",
     href: "https://pypi.org/project/ioa-observe-sdk/",
-    ctaLabel: "View on PyPI",
+    registry: "PyPI",
   },
   {
-    title: "Metrics Computation Engine",
-    description:
-      "Compute evaluation metrics from agent telemetry — span, session, and population-level insights via REST API.",
     family: "Evaluation",
-    icon: ObserveIcon,
+    language: "python",
+    label: "Python",
+    description: "Compute evaluation metrics from agent telemetry.",
     href: "https://pypi.org/project/metrics-computation-engine/",
-    ctaLabel: "View on PyPI",
+    registry: "PyPI",
   },
   {
-    title: "Python SDK",
-    description:
-      "Verify agent and MCP server identity badges via the Identity Platform REST API.",
     family: "Identity",
-    icon: IdentityIcon,
+    language: "python",
+    label: "Python",
+    description: "Verify agent & MCP server identity badges from Python.",
     href: "https://pypi.org/project/agntcy-identity-sdk/",
-    ctaLabel: "View on PyPI",
+    registry: "PyPI",
   },
   {
-    title: "Go client",
-    description:
-      "Identity Node REST client for Go — resolve IDs, fetch resolver metadata, and integrate with the identity backend.",
     family: "Identity",
-    icon: IdentityIcon,
+    language: "go",
+    label: "Go",
+    description: "Identity Node REST client — resolve IDs & metadata in Go.",
     href: "https://pkg.go.dev/github.com/agntcy/identity/api/client",
-    ctaLabel: "View on pkg.go.dev",
+    registry: "pkg.go.dev",
   },
 ];
